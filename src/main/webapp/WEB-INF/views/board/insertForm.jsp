@@ -4,9 +4,9 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Board Test</title>
 </head>
 <body>
 <h1>안녕하세요. 게시판 등록사이트 입니다.</h1>
 </body>
-</html>
+</html> 

@@ -86,10 +86,10 @@ tr:hover {
 						<c:forEach var="member" items="${memberList}">
 							<tr>
 								<td>${member.no}</td>
-								<td>${member.id}</td>
+								<td><a href="/member/memberUpdate?no=${member.no}"> ${member.id} </a></td>
 								<td>${member.name}</td>
-								<td><fmt:formatDate value="${member.birth}" pattern="yyyy-MM-dd" />
-								</td>
+								<td><fmt:formatDate value="${member.birth}"
+										pattern="yyyy-MM-dd" /></td>
 								<td>${member.phone}</td>
 								<td>${member.email}</td>
 								<td>${member.address}</td>

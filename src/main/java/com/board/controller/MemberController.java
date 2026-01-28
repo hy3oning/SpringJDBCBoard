@@ -107,7 +107,7 @@ public class MemberController {
 		return "board/failed";
 	}
 
-	//회원 정보 검색하는 폼
+	// 회원 정보 검색하는 폼
 	@GetMapping("/search")
 	public String memberSearch(Member member, Model model) {
 		log.info("memberSearch member=" + member.toString());
@@ -120,6 +120,11 @@ public class MemberController {
 		}
 
 		return "member/memberList";
+	}
+
+	@GetMapping("/login")
+	public String memberLogin(Member member, Model model) {
+		return "member/login";
 	}
 
 }

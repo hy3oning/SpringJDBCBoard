@@ -1,17 +1,7 @@
+
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
-</head>
-<body>
-
-	<%@ page language="java" contentType="text/html; charset=UTF-8"
-		pageEncoding="UTF-8"%>
-	<!DOCTYPE html>
-
 <html>
 <head>
 <meta charset="UTF-8">
@@ -110,35 +100,33 @@ body {
 
 <body>
 
-<div class="login-container">
+	<div class="login-container">
 
-    <div class="logo">NAVER</div>
+		<div class="logo">KHAcademy</div>
 
-    <!-- 로그인 실패 메시지 -->
-    <c:if test="${not empty error}">
-        <div class="error">${error}</div>
-    </c:if>
+		<!-- 로그인 실패 메시지 -->
+		<c:if test="${not empty error}">
+			<div class="error">${error}</div>
+		</c:if>
 
-    <form action="login.do" method="post">
-        <div class="form-group">
-            <input type="text" name="id" placeholder="아이디" required>
-        </div>
+		<form action="login.do" method="post">
+			<div class="form-group">
+				<input type="text" name="id" placeholder="아이디" required>
+			</div>
 
-        <div class="form-group">
-            <input type="password" name="password" placeholder="비밀번호"
-					required>
-        </div>
+			<div class="form-group">
+				<input type="password" name="password" placeholder="비밀번호" required>
+			</div>
 
-        <button type="submit" class="login-btn">로그인</button>
-    </form>
+			<button type="submit" class="login-btn">로그인</button>
+		</form>
 
-    <div class="links">
-        <a href="/member/insertForm">회원가입</a> |
-        <a href="#">아이디 찾기</a> |
-        <a href="#">비밀번호 찾기</a>
-    </div>
+		<div class="links">
+			<a href="/member/insertForm">회원가입</a> | <a href="#">아이디 찾기</a> | <a
+				href="#">비밀번호 찾기</a>
+		</div>
 
-</div>
+	</div>
 
 </body>
 </html>

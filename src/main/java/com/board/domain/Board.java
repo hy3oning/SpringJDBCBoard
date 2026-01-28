@@ -12,4 +12,9 @@ public class Board {
 	private String content;
 	private String writer;
 	private Date regDate;
+	
+	//검색에 필요한 변수
+	private String searchType;
+	private String keyword;
+	
 }

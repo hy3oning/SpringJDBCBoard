@@ -157,7 +157,6 @@ body {
 			</div>
 		</div>
 
-		<div class="footer-deco">[ DATA ARCHIVE: T1 COMMUNITY SECURETERMINAL ]</div>
 	</div>
 
 </body>

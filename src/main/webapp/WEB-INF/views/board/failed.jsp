@@ -50,8 +50,8 @@
 		<p>작성하신 글이 등록되지 않았습니다..</p>
 
 		<div class="btn-area">
-			<a href="/board/insert" class="btn btn-primary">다시 작성하기</a> <a
-				href="/board/list" class="btn btn-secondary">목록으로 이동</a>
+			<a href="/board/insertForm" class="btn btn-primary">다시 작성하기</a> <a
+				href="/board/boardList" class="btn btn-secondary">목록으로 이동</a>
 		</div>
 	</div>
 

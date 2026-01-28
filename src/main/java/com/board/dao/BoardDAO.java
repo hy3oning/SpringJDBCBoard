@@ -2,6 +2,7 @@ package com.board.dao;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,7 +54,42 @@ public class BoardDAO {
 				board.setRegDate(rs.getDate("REGDATE"));
 				return board;
 			}
-		},board.getNo());
+		}, board.getNo());
 		return boardList.isEmpty() ? null : boardList.get(0);
+	}
+
+	public int deleteBoard(Board board) {
+		String query = "DELETE FROM JDBCBOARD WHERE NO = ?";
+		int count = jdbcTemplate.update(query, board.getNo());
+		return count;
+	}
+
+	public int updateBoard(Board board) {
+		String query = "UPDATE JDBCBOARD SET TITLE = ?, CONTENT = ? WHERE NO = ?";
+		int count = jdbcTemplate.update(query, board.getTitle(), board.getContent(), board.getNo());
+		return count;
+	}
+
+	public List<Board> boardSearch(Board board) {
+		String searchItem = board.getSearchType();
+		List<String> searchList = Arrays.asList("title", "content", "writer");
+		if (!searchList.contains(board.getSearchType())) {
+			// 검색타입이 존재하지않으면
+			searchItem = "title";
+		}
+		String query = "SELECT * FROM JDBCBOARD WHERE " + searchItem + " like '%" + board.getKeyword() + "%'";
+		List<Board> boardList = jdbcTemplate.query(query, new RowMapper<Board>() {
+			@Override
+			public Board mapRow(ResultSet rs, int rowNum) throws SQLException {
+				Board board = new Board();
+				board.setNo(rs.getInt("NO"));
+				board.setTitle(rs.getString("TITLE"));
+				board.setContent(rs.getString("CONTENT"));
+				board.setWriter(rs.getString("WRITER"));
+				board.setRegDate(rs.getDate("REGDATE"));
+				return board;
+			}
+		});
+		return boardList;
 	}
 }

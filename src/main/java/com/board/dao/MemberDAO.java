@@ -108,4 +108,24 @@ public class MemberDAO {
 		return memberList;
 	}
 
+	public Member memberLogin(Member member) {
+		String query = "SELECT * FROM MEMBER WHERE ID = ? AND PASSWORD = ?";
+		List<Member> memberList = jdbcTemplate.query(query, new RowMapper<>() {
+			@Override
+			public Member mapRow(ResultSet rs, int rowNum) throws SQLException {
+				Member m = new Member();
+				m.setNo(rs.getInt("NO"));
+				m.setId(rs.getString("ID").trim());
+				m.setPassword(rs.getString("PASSWORD").trim());
+				m.setName(rs.getString("NAME"));
+				m.setBirth(rs.getDate("BIRTH"));
+				m.setPhone(rs.getString("PHONE"));
+				m.setEmail(rs.getString("EMAIL"));
+				m.setAddress(rs.getString("ADDRESS"));
+				return m;
+			}
+		}, member.getId(), member.getPassword());
+		return memberList.isEmpty() ? null : memberList.get(0);
+	}
+
 }

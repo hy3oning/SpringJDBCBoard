@@ -16,4 +16,6 @@ public interface MemberService {
 	public List<Member> memberList() throws Exception;
 
 	public List<Member> memberSearch(Member member) throws Exception;
+
+	public Member memberLogin(Member member) throws Exception;
 }

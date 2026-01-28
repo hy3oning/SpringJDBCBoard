@@ -65,7 +65,7 @@ public class MemberController {
 		try {
 			Member member = memberService.selectByNo(m);
 			if (member == null) {
-				model.addAttribute("message", "%s 님의 정보가 없습니다.".formatted(member.getName()));
+				model.addAttribute("message", "%s 님의 정보가 없습니다.".formatted(m.getName()));
 				return "member/failed";
 			}
 			model.addAttribute("member", member);
@@ -116,7 +116,7 @@ public class MemberController {
 			List<Member> memberList = memberService.memberSearch(member);
 			model.addAttribute("memberList", memberList);
 		} catch (Exception e) {
-			// TODO: handle exception
+			e.printStackTrace();
 		}
 
 		return "member/memberList";
@@ -124,6 +124,22 @@ public class MemberController {
 
 	@GetMapping("/login")
 	public String memberLogin(Member member, Model model) {
+		return "member/login";
+	}
+
+	@PostMapping("/loginOn")
+	public String memberLoginOn(Member member, Model model) {
+		try {
+			Member m = memberService.memberLogin(member);
+			if (m == null) {
+				model.addAttribute("error", "아이디 또는 비밀번호가 올바르지 않습니다.");
+			}
+			log.info("login success member = {}", m);
+			model.addAttribute("message", "%s 님 환영합니다.".formatted(m.getName()));
+			return "member/success";
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 		return "member/login";
 	}
 

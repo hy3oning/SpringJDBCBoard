@@ -49,4 +49,10 @@ public class MemberServiceImpl implements MemberService {
 		return memberList;
 	}
 
+	@Override
+	public Member memberLogin(Member member) throws Exception {
+		Member m = memberDAO.memberLogin(member);
+		return m;
+	}
+
 }

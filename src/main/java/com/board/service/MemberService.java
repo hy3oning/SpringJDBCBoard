@@ -9,9 +9,11 @@ public interface MemberService {
 
 	public Member selectByNo(Member member) throws Exception;
 
-	public void updateMember(Member member) throws Exception;
+	public int updateMember(Member member) throws Exception;
 
 	public int deleteMember(Member member) throws Exception;
 
 	public List<Member> memberList() throws Exception;
+
+	public List<Member> memberSearch(Member member) throws Exception;
 }

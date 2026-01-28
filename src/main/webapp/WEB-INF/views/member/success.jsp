@@ -51,14 +51,14 @@ p {
 <body>
 
 	<div class="container">
-		<h2>회원가입이 완료되었습니다 🎉</h2>
+		<h2>${message}🎉</h2>
 
 		<p>
 			환영합니다, <strong>${member.name}</strong> 님!<br> 이제 로그인하실 수 있습니다.
 		</p>
 
-		<a href="/login" class="btn">로그인 페이지로 이동</a>
-		<a href="/member/memberList" class="btn">회원목록으로 이동</a>
+		<a href="/member/login" class="btn">로그인 페이지로 이동</a> <a
+			href="/member/memberList" class="btn">회원목록으로 이동</a>
 	</div>
 
 </body>

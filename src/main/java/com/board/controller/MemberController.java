@@ -34,11 +34,13 @@ public class MemberController {
 		try {
 			int count = memberService.insertMember(member);
 			if (count > 0) {
+				model.addAttribute("message", "%s 님 가입 축하합니다.".formatted(member.getName()));
 				return "member/success";
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+		model.addAttribute("message", "회원가입에 실패하였습니다.");
 		return "member/failed";
 	}
 
@@ -53,6 +55,76 @@ public class MemberController {
 		}
 
 		return "member/memberList";
+	}
+
+	// 회원정보 수정하는 폼
+	@GetMapping("/memberUpdate")
+	public String memberUpdateForm(Member m, Model model) {
+		log.info("MemberUpdate member = " + m.toString());
+
+		try {
+			Member member = memberService.selectByNo(m);
+			if (member == null) {
+				model.addAttribute("message", "%s 님의 정보가 없습니다.".formatted(member.getName()));
+				return "member/failed";
+			}
+			model.addAttribute("member", member);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return "member/memberUpdate";
+	}
+
+	// 수정된 정보를 보여주는 폼
+	@PostMapping("/update")
+	public String memberUpdate(Member m, Model model) {
+		try {
+			int count = memberService.updateMember(m);
+			if (count > 0) {
+				model.addAttribute("message", "%s 님정보가 수정되었습니다.".formatted(m.getName()));
+
+				return "member/success";
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return "board/failed";
+	}
+
+	// 회원 삭제하는 기능의 폼
+	@GetMapping("/delete")
+	public String memberDelete(Member member, Model model) {
+
+		try {
+			int count = memberService.deleteMember(member);
+			if (count > 0) {
+				model.addAttribute("message", "%s 님정보가 삭제되었습니다.".formatted(member.getName()));
+				return "member/success";
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return "board/failed";
+	}
+
+	// 회원 정보 검색하는 폼
+	@GetMapping("/search")
+	public String memberSearch(Member member, Model model) {
+		log.info("memberSearch member=" + member.toString());
+
+		try {
+			List<Member> memberList = memberService.memberSearch(member);
+			model.addAttribute("memberList", memberList);
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+
+		return "member/memberList";
+	}
+
+	@GetMapping("/login")
+	public String memberLogin(Member member, Model model) {
+		return "member/login";
 	}
 
 }

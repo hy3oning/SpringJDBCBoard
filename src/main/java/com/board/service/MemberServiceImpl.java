@@ -12,6 +12,7 @@ import com.board.domain.Member;
 public class MemberServiceImpl implements MemberService {
 	@Autowired
 	private MemberDAO memberDAO;
+
 	@Override
 	public int insertMember(Member member) throws Exception {
 		int count = memberDAO.insertMember(member);
@@ -19,26 +20,32 @@ public class MemberServiceImpl implements MemberService {
 	}
 
 	@Override
-	public Member selectByNo(Member member) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+	public Member selectByNo(Member m) throws Exception {
+		Member member = memberDAO.selectByNo(m);
+		return member;
 	}
 
 	@Override
-	public void updateMember(Member member) throws Exception {
-		// TODO Auto-generated method stub
-
+	public int updateMember(Member member) throws Exception {
+		int count = memberDAO.updateMember(member);
+		return count;
 	}
 
 	@Override
 	public int deleteMember(Member member) throws Exception {
-		// TODO Auto-generated method stub
-		return 0;
+		int count = memberDAO.deleteMember(member);
+		return count;
 	}
 
 	@Override
 	public List<Member> memberList() throws Exception {
 		List<Member> memberList = memberDAO.memberList();
+		return memberList;
+	}
+
+	@Override
+	public List<Member> memberSearch(Member member) throws Exception {
+		List<Member> memberList = memberDAO.memberSearch(member);
 		return memberList;
 	}
 

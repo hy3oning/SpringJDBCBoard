@@ -46,7 +46,7 @@
 <body>
 
 	<div class="container">
-		<h2>게시글 입력성공</h2>
+		<h2>${message}</h2>
 		<p>작성하신 글이 정상적으로 등록되었습니다.</p>
 
 		<div class="btn-area">

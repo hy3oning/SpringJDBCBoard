@@ -60,7 +60,16 @@ tr:hover {
 
 	<div class="container">
 		<h2>회원 목록</h2>
-
+		<a href="/member/login" class="btn">로그인 페이지로 이동</a>
+		<form action="/member/search" method="get" class="search-form">
+			<select name="searchType" class="search-select">
+				<option value="id">ID</option>
+				<option value="name">NAME</option>
+				<option value="phone">PHONE</option>
+			</select> <input type="text" name="keyword" class="search-input"
+				placeholder="Search">
+			<button type="submit" class="btn-search">SEARCH</button>
+		</form>
 		<table>
 			<thead>
 				<tr>
@@ -86,7 +95,8 @@ tr:hover {
 						<c:forEach var="member" items="${memberList}">
 							<tr>
 								<td>${member.no}</td>
-								<td><a href="/member/memberUpdate?no=${member.no}"> ${member.id} </a></td>
+								<td><a href="/member/memberUpdate?no=${member.no}">
+										${member.id} </a></td>
 								<td>${member.name}</td>
 								<td><fmt:formatDate value="${member.birth}"
 										pattern="yyyy-MM-dd" /></td>

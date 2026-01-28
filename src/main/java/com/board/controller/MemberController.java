@@ -57,6 +57,7 @@ public class MemberController {
 		return "member/memberList";
 	}
 
+	// 회원정보 수정하는 폼
 	@GetMapping("/memberUpdate")
 	public String memberUpdateForm(Member m, Model model) {
 		log.info("MemberUpdate member = " + m.toString());
@@ -74,6 +75,7 @@ public class MemberController {
 		return "member/memberUpdate";
 	}
 
+	// 수정된 정보를 보여주는 폼
 	@PostMapping("/update")
 	public String memberUpdate(Member m, Model model) {
 		try {
@@ -89,6 +91,7 @@ public class MemberController {
 		return "board/failed";
 	}
 
+	// 회원 삭제하는 기능의 폼
 	@GetMapping("/delete")
 	public String memberDelete(Member member, Model model) {
 
@@ -102,6 +105,21 @@ public class MemberController {
 			e.printStackTrace();
 		}
 		return "board/failed";
+	}
+
+	//회원 정보 검색하는 폼
+	@GetMapping("/search")
+	public String memberSearch(Member member, Model model) {
+		log.info("memberSearch member=" + member.toString());
+
+		try {
+			List<Member> memberList = memberService.memberSearch(member);
+			model.addAttribute("memberList", memberList);
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+
+		return "member/memberList";
 	}
 
 }

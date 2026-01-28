@@ -14,4 +14,6 @@ public interface MemberService {
 	public int deleteMember(Member member) throws Exception;
 
 	public List<Member> memberList() throws Exception;
+
+	public List<Member> memberSearch(Member member) throws Exception;
 }

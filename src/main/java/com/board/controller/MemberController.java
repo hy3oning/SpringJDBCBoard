@@ -34,11 +34,13 @@ public class MemberController {
 		try {
 			int count = memberService.insertMember(member);
 			if (count > 0) {
+				model.addAttribute("message", "%s 님 가입 축하합니다.".formatted(member.getName()));
 				return "member/success";
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+		model.addAttribute("message", "회원가입에 실패하였습니다.");
 		return "member/failed";
 	}
 
@@ -53,6 +55,53 @@ public class MemberController {
 		}
 
 		return "member/memberList";
+	}
+
+	@GetMapping("/memberUpdate")
+	public String memberUpdateForm(Member m, Model model) {
+		log.info("MemberUpdate member = " + m.toString());
+
+		try {
+			Member member = memberService.selectByNo(m);
+			if (member == null) {
+				model.addAttribute("message", "%s 님의 정보가 없습니다.".formatted(member.getName()));
+				return "member/failed";
+			}
+			model.addAttribute("member", member);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return "member/memberUpdate";
+	}
+
+	@PostMapping("/update")
+	public String memberUpdate(Member m, Model model) {
+		try {
+			int count = memberService.updateMember(m);
+			if (count > 0) {
+				model.addAttribute("message", "%s 님정보가 수정되었습니다.".formatted(m.getName()));
+
+				return "member/success";
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return "board/failed";
+	}
+
+	@GetMapping("/delete")
+	public String memberDelete(Member member, Model model) {
+
+		try {
+			int count = memberService.deleteMember(member);
+			if (count > 0) {
+				model.addAttribute("message", "%s 님정보가 삭제되었습니다.".formatted(member.getName()));
+				return "member/success";
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return "board/failed";
 	}
 
 }

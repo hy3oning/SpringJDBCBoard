@@ -76,10 +76,11 @@ button, .btn {
 			<input type="hidden" name="no" value="${member.no}">
 
 			<input type="text" name="id" value="${member.id}" readonly>
-			<input type="text" name="name" value="${member.name}">
-			<input type="text" name="email" value="${member.email}">
-			<input type="text" name="phone" value="${member.phone}">
-			<input type="text" name="address" value="${member.address}">
+			<input type="text" name="password" value="${member.password}" required>
+			<input type="text" name="name" value="${member.name}" required>
+			<input type="text" name="email" value="${member.email}" required>
+			<input type="text" name="phone" value="${member.phone}" required>
+			<input type="text" name="address" value="${member.address}" required>
 
 			<button type="submit" class="btn-update">수정하기</button>
 		</form>

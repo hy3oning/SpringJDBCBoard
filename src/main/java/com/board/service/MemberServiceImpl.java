@@ -19,21 +19,21 @@ public class MemberServiceImpl implements MemberService {
 	}
 
 	@Override
-	public Member selectByNo(Member member) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+	public Member selectByNo(Member m) throws Exception {
+		Member member = memberDAO.selectByNo(m);
+		return member;
 	}
 
 	@Override
-	public void updateMember(Member member) throws Exception {
-		// TODO Auto-generated method stub
-
+	public int updateMember(Member member) throws Exception {
+		int count = memberDAO.updateMember(member);
+		return count;
 	}
 
 	@Override
 	public int deleteMember(Member member) throws Exception {
-		// TODO Auto-generated method stub
-		return 0;
+		int count = memberDAO.deleteMember(member);
+		return count;
 	}
 
 	@Override

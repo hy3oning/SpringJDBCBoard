@@ -51,7 +51,7 @@ p {
 <body>
 
 	<div class="container">
-		<h2>회원가입이 실패했습니다. 🎉</h2>
+		<h2>${message} 🎉</h2>
 
 		<p>
 			죄송합니다, <strong>${member.name}</strong> 님!<br> 다시 작성해주십시오

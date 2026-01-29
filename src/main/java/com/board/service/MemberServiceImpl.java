@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.board.dao.MemberDAO;
 import com.board.domain.Member;
@@ -14,6 +15,7 @@ public class MemberServiceImpl implements MemberService {
 	private MemberDAO memberDAO;
 
 	@Override
+	@Transactional
 	public int insertMember(Member member) throws Exception {
 		int count = memberDAO.insertMember(member);
 		return count;
@@ -26,18 +28,21 @@ public class MemberServiceImpl implements MemberService {
 	}
 
 	@Override
+	@Transactional
 	public int updateMember(Member member) throws Exception {
 		int count = memberDAO.updateMember(member);
 		return count;
 	}
 
 	@Override
+	@Transactional
 	public int deleteMember(Member member) throws Exception {
 		int count = memberDAO.deleteMember(member);
 		return count;
 	}
 
 	@Override
+
 	public List<Member> memberList() throws Exception {
 		List<Member> memberList = memberDAO.memberList();
 		return memberList;
@@ -50,6 +55,7 @@ public class MemberServiceImpl implements MemberService {
 	}
 
 	@Override
+	@Transactional
 	public Member memberLogin(Member member) throws Exception {
 		Member m = memberDAO.memberLogin(member);
 		return m;
